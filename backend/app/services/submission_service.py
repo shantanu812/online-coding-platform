@@ -63,6 +63,7 @@ class SubmissionService:
         submission = Submission(
             user_id=user.id,
             problem_id=problem.id,
+            contest_id=submission_data.contest_id,
             language=language,
             source_code=submission_data.source_code,
             status=SubmissionStatus.PENDING,

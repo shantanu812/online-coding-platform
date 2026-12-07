@@ -229,7 +229,7 @@ class LeaderboardService:
                 
                 contest_minutes = int(
                     (
-                        accepted_submission.created_at
+                        accepted_submission.submitted_at
                         - contest.start_time
                     ).total_seconds()
                     // 60

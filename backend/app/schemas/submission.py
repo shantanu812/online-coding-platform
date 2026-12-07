@@ -12,6 +12,7 @@ class SubmissionCreate(BaseModel):
 
     language: str = Field(..., max_length=50)
     source_code: str = Field(..., min_length=1)
+    contest_id: int | None = None
 
 
 class SubmissionResponse(BaseModel):
@@ -20,6 +21,7 @@ class SubmissionResponse(BaseModel):
 
     user_id: int
     problem_id: int
+    contest_id: int | None = None
 
     language: str
     source_code: str
@@ -46,11 +48,15 @@ class SubmissionListResponse(BaseModel):
 
     user_id: int
     problem_id: int
+    contest_id: int | None = None
 
     language: str
 
     status: SubmissionStatus
     verdict: SubmissionVerdict | None
+
+    execution_time_ms: int | None = None
+    memory_used_kb: int | None = None
 
     submitted_at: datetime
 

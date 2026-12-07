@@ -89,7 +89,7 @@ class LeaderboardRepository:
             .order_by(
                 Submission.user_id,
                 Submission.problem_id,
-                Submission.created_at,
+                Submission.submitted_at,
             )
         )
 
@@ -157,7 +157,32 @@ class LeaderboardRepository:
             .order_by(
                 Submission.user_id,
                 Submission.problem_id,
-                Submission.created_at,
+                Submission.submitted_at,
+            )
+        )
+
+        return list(
+            self.db.scalars(statement).all()
+        )
+
+    def get_wrong_submissions(
+        self,
+        contest_id: int,
+    ) -> list[Submission]:
+        statement = (
+            select(Submission)
+            .where(
+                Submission.contest_id == contest_id,
+                Submission.verdict != SubmissionVerdict.ACCEPTED,
+            )
+            .options(
+                joinedload(Submission.user),
+                joinedload(Submission.problem),
+            )
+            .order_by(
+                Submission.user_id,
+                Submission.problem_id,
+                Submission.submitted_at,
             )
         )
 
