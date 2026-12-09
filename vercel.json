@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://<YOUR_BACKEND_DOMAIN>/api/v1/:path*"
+      "destination": "https://ocp-backend-2pl3.onrender.com/api/v1/:path*"
     }
   ]
 }
