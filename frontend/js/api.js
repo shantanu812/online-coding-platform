@@ -187,5 +187,5 @@ export const adminApi = {
     }),
 
   listUsers: (skip = 0, limit = 100) =>
-    apiFetch(`/users/?skip=${skip}&limit=${limit}`),
+    apiFetch(`/users?skip=${skip}&limit=${limit}`),
 };

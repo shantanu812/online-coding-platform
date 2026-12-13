@@ -24,7 +24,7 @@ def read_current_user(
     return current_user
 
 @router.get(
-    "/",
+    "",
     response_model=list[UserResponse],
 )
 def list_users(
