@@ -2,6 +2,7 @@ import { authApi, healthApi, submissionsApi } from "./api.js";
 import { escapeHtml, showToast } from "./components.js";
 import { navigate, parseCurrentHash, registerRoute, startRouter } from "./router.js";
 import { store } from "./store.js";
+import { renderAdminView } from "./views/adminView.js";
 import { renderAuthView } from "./views/authView.js";
 import { renderContestDetailView } from "./views/contestDetailView.js";
 import { renderContestsView } from "./views/contestsView.js";
@@ -47,6 +48,11 @@ function renderNavbar() {
             <a href="#/problems" class="nav-link ${path.startsWith("/problems") ? "active" : ""}">Problems</a>
             <a href="#/contests" class="nav-link ${path.startsWith("/contests") ? "active" : ""}">Contests</a>
             <a href="#/submissions" class="nav-link ${path.startsWith("/submissions") ? "active" : ""}">Submissions</a>
+            ${
+              user.is_admin
+                ? `<a href="#/admin" class="nav-link ${path.startsWith("/admin") ? "active" : ""}">Admin</a>`
+                : ""
+            }
           </nav>
         `
             : ""
@@ -69,6 +75,7 @@ function renderNavbar() {
           <div class="user-chip" title="${escapeHtml(user.email)}">
             <span class="user-avatar">${escapeHtml(initials)}</span>
             <span class="user-name">${escapeHtml(user.full_name)}</span>
+            ${user.is_admin ? `<span class="badge badge-accent">Admin</span>` : ""}
           </div>
           <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Logout</button>
         `
@@ -124,6 +131,7 @@ async function bootstrap() {
   registerRoute("/submissions", renderSubmissionsView, { requiresAuth: true });
   registerRoute("/contests", renderContestsView, { requiresAuth: true });
   registerRoute("/contests/:id", renderContestDetailView, { requiresAuth: true });
+  registerRoute("/admin", renderAdminView, { requiresAuth: true, requiresAdmin: true });
 
   store.subscribe(renderNavbar);
   window.addEventListener("hashchange", renderNavbar);

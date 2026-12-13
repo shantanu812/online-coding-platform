@@ -1,9 +1,14 @@
+import { showToast } from "./components.js";
 import { store } from "./store.js";
 
 const routes = [];
 let activeCleanup = null;
 
-export function registerRoute(pattern, handler, { requiresAuth = true } = {}) {
+export function registerRoute(
+  pattern,
+  handler,
+  { requiresAuth = true, requiresAdmin = false } = {}
+) {
   const paramNames = [];
   const regexSource = pattern
     .replace(/:([^/]+)/g, (_, name) => {
@@ -18,6 +23,7 @@ export function registerRoute(pattern, handler, { requiresAuth = true } = {}) {
     paramNames,
     handler,
     requiresAuth,
+    requiresAdmin,
   });
 }
 
@@ -54,6 +60,12 @@ export async function handleRouteChange() {
     if (route.requiresAuth && !isAuthenticated) {
       const next = encodeURIComponent(raw);
       window.location.hash = `#/login?next=${next}`;
+      return;
+    }
+
+    if (route.requiresAdmin && !user?.is_admin) {
+      showToast("Admin privileges required.", "error");
+      window.location.hash = "#/problems";
       return;
     }
 

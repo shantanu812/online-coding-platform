@@ -111,6 +111,28 @@ def delete_test_case(
         )
 
 @router.get(
+    "/problems/{problem_id}/test-cases",
+    response_model=list[TestCaseResponse],
+)
+def get_problem_test_cases(
+    problem_id: int,
+    _: User = Depends(get_current_admin_user),
+    service: TestCaseService = Depends(get_test_case_service),
+):
+    try:
+        return service.get_test_cases_by_problem(
+            problem_id,
+            samples_only=False,
+        )
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        )
+
+
+@router.get(
     "/problems/{problem_id}/samples",
     response_model=list[SampleTestCaseResponse],
 )

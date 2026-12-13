@@ -30,12 +30,15 @@ export function showToast(message, type = "info", durationMs = 3600) {
   }
 }
 
-export function openModal(title, bodyHtmlOrNode) {
+export function openModal(title, bodyHtmlOrNode, { size = "md" } = {}) {
   const backdrop = document.getElementById("modal-root");
   if (!backdrop) return;
 
+  const sizeClass =
+    size === "xl" ? "modal-panel-xl" : size === "lg" ? "modal-panel-lg" : "";
+
   backdrop.innerHTML = `
-    <div class="modal-panel">
+    <div class="modal-panel ${sizeClass}">
       <div class="modal-header">
         <h3 class="modal-title">${escapeHtml(title)}</h3>
         <button class="btn btn-ghost btn-sm" data-modal-close aria-label="Close">&times;</button>

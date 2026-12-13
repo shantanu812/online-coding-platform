@@ -116,3 +116,76 @@ export const contestsApi = {
   myLeaderboardEntry: (contestId) =>
     apiFetch(`/contests/${contestId}/leaderboard/me`),
 };
+
+export const adminApi = {
+  createProblem: (payload) =>
+    apiFetch("/problems", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  updateProblem: (problemId, payload) =>
+    apiFetch(`/problems/${problemId}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+  deleteProblem: (problemId) =>
+    apiFetch(`/problems/${problemId}`, {
+      method: "DELETE",
+    }),
+
+  listTestCases: (problemId) =>
+    apiFetch(`/problems/${problemId}/test-cases`),
+  createTestCase: (problemId, payload) =>
+    apiFetch(`/problems/${problemId}/test-cases`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  getTestCase: (testCaseId) => apiFetch(`/test-cases/${testCaseId}`),
+  updateTestCase: (testCaseId, payload) =>
+    apiFetch(`/test-cases/${testCaseId}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+  deleteTestCase: (testCaseId) =>
+    apiFetch(`/test-cases/${testCaseId}`, {
+      method: "DELETE",
+    }),
+
+  createContest: (payload) =>
+    apiFetch("/contests", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  updateContest: (contestId, payload) =>
+    apiFetch(`/contests/${contestId}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+  deleteContest: (contestId) =>
+    apiFetch(`/contests/${contestId}`, {
+      method: "DELETE",
+    }),
+  addContestProblem: (contestId, problemId) =>
+    apiFetch(`/contests/${contestId}/problems`, {
+      method: "POST",
+      body: JSON.stringify({ problem_id: Number(problemId) }),
+    }),
+  removeContestProblem: (contestId, problemId) =>
+    apiFetch(`/contests/${contestId}/problems/${problemId}`, {
+      method: "DELETE",
+    }),
+  listContestParticipants: (contestId) =>
+    apiFetch(`/contests/${contestId}/participants`),
+
+  listSubmissions: (skip = 0, limit = 100) =>
+    apiFetch(`/submissions?skip=${skip}&limit=${limit}`),
+  listProblemSubmissions: (problemId, skip = 0, limit = 100) =>
+    apiFetch(`/problems/${problemId}/submissions?skip=${skip}&limit=${limit}`),
+  judgeSubmission: (submissionId) =>
+    apiFetch(`/submissions/${submissionId}/judge`, {
+      method: "POST",
+    }),
+
+  listUsers: (skip = 0, limit = 100) =>
+    apiFetch(`/users/?skip=${skip}&limit=${limit}`),
+};

@@ -18,6 +18,7 @@ from app.schemas.contest import (
     ContestResponse,
     ContestUpdate,
 )
+from app.schemas.user import UserResponse
 from app.services.contest_service import ContestService
 
 router = APIRouter(
@@ -210,6 +211,7 @@ def list_problems(
 
 @router.get(
     "/{contest_id}/participants",
+    response_model=list[UserResponse],
 )
 def list_participants(
     contest_id: int,
