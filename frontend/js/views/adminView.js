@@ -115,16 +115,32 @@ export async function renderAdminView(container, { query }) {
   };
 
   async function loadAllData() {
-    const [problems, contests, submissions, users] = await Promise.all([
-      problemsApi.list(0, 100),
-      contestsApi.list(0, 100),
-      adminApi.listSubmissions(0, 100),
-      adminApi.listUsers(0, 100),
-    ]);
-    state.problems = problems;
-    state.contests = contests;
-    state.submissions = submissions;
-    state.users = users;
+    const entries = [
+      { key: "problems", label: "GET /problems", run: () => problemsApi.list(0, 100) },
+      { key: "contests", label: "GET /contests", run: () => contestsApi.list(0, 100) },
+      { key: "submissions", label: "GET /submissions", run: () => adminApi.listSubmissions(0, 100) },
+      { key: "users", label: "GET /users/", run: () => adminApi.listUsers(0, 100) },
+    ];
+
+    const results = await Promise.allSettled(entries.map((e) => e.run()));
+    const errors = [];
+
+    results.forEach((res, idx) => {
+      const { key, label } = entries[idx];
+      if (res.status === "fulfilled") {
+        state[key] = res.value;
+      } else {
+        state[key] = [];
+        errors.push(`${label}: ${res.reason?.message || "Failed"}`);
+      }
+    });
+
+    if (errors.length === entries.length) {
+      throw new Error(errors.join(" | "));
+    }
+    if (errors.length > 0) {
+      showToast(`Some admin data failed to load (${errors.join("; ")})`, "warning", 6000);
+    }
   }
 
   try {
